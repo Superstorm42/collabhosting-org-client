@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+/*
+ * Collabhosting design tokens. Organization app: Electric Blue.
+ * Components use the semantic roles (bg-surface, text-foreground, text-muted, border-border, bg-primary,
+ * text-link, bg-selected, success/warning/error/info) and never hardcode colors.
+ * muted is #475569 rather than the spec's #64748b: #64748b is 4.37:1 on #eff6ff, below WCAG AA.
+ */
+@theme static {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #0d6efd;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+  --color-neutral-950: #020617;
+
+  --color-navy: #0b2545;
+  --color-success: #16a34a;
+  --color-success-light: #dcfce7;
+  --color-success-dark: #14532d;
+  --color-warning: #d97706;
+  --color-warning-light: #fef3c7;
+  --color-warning-dark: #78350f;
+  --color-error: #dc2626;
+  --color-error-light: #fee2e2;
+  --color-error-dark: #7f1d1d;
+  --color-info: #0284c7;
+  --color-info-light: #e0f2fe;
+  --color-info-dark: #0c4a6e;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-link: var(--link);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-selected: var(--selected);
+  --color-on-primary: var(--on-primary);
+}
+
+:root {
+  color-scheme: light;
+  --primary: #0d6efd;
+  --primary-hover: #1d4ed8;
+  --secondary: #1e3a8a;
+  --accent: #60a5fa;
+  --link: #1d4ed8;
+  --background: #eff6ff;
+  --surface: #ffffff;
+  --foreground: #0b2545;
+  --muted: #475569;
+  --border: #bfdbfe;
+  --input: #64748b;
+  --selected: #dbeafe;
+  --on-primary: #ffffff;
+}
+
+/* Dark values from the brand spec. Not enabled yet: add class="dark" to <html> once every screen has been checked in dark. */
+.dark {
+  color-scheme: dark;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --secondary: #3b82f6;
+  --accent: #93c5fd;
+  --link: #93c5fd;
+  --background: #0b1224;
+  --surface: #131e35;
+  --foreground: #eff6ff;
+  --muted: #93c5fd;
+  --border: #243b60;
+  --input: #3b82f6;
+  --selected: #172554;
+  --on-primary: #0b1224;
+}
+
+body { @apply bg-background font-sans text-foreground antialiased; }
+:focus-visible { @apply outline-2 outline-offset-2 outline-primary; }
+.input { @apply w-full rounded-md border border-input bg-surface px-3 py-2 text-sm text-foreground shadow-sm focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none; }
+.label { @apply mb-1 block text-sm font-medium text-foreground; }
+.btn { @apply inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-on-primary shadow-sm transition hover:bg-primary-hover disabled:opacity-50; }
+.btn-secondary { @apply inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground shadow-sm transition hover:bg-selected disabled:opacity-50; }
+.card { @apply rounded-xl border border-border bg-surface p-6 shadow-sm; }
